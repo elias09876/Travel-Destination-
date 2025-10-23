@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Travel Destination Guide</title>
+  <style>
+    :root{--bg:#f6f7fb;--card:#fff;--accent:#0a84ff;--muted:#6b7280}
+    *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{margin:0;background:var(--bg);color:#0f172a}
+    header{background:linear-gradient(90deg,#ffffffcc, #f3f7ff);backdrop-filter:saturate(1);position:sticky;top:0;z-index:20;border-bottom:1px solid #e6e9ef}
+    .wrap{max-width:1100px;margin:0 auto;padding:18px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#6ee7b7);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    nav{margin-left:auto}
+    nav a{margin-left:14px;text-decoration:none;color:var(--muted);font-weight:600}
+    nav a.active{color:var(--accent)}
+    main{padding:28px 18px}
+    .hero{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .hero .intro{max-width:640px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:20px}
+    .card{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 6px 18px rgba(12,20,40,0.06);border:1px solid rgba(12,20,40,0.04);overflow:hidden}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .card h3{margin:12px 0 6px;font-size:1.05rem}
+    .card p{margin:0;color:var(--muted);font-size:0.95rem}
+    .controls{display:flex;gap:8px;margin-top:12px}
+    .btn{background:none;border:1px solid #e6e9ef;padding:8px 10px;border-radius:9px;font-weight:600;cursor:pointer}
+    .btn.primary{background:var(--accent);color:white;border:none}
+    footer{padding:26px;text-align:center;color:var(--muted);font-size:0.95rem}
+    /* simple page switching */
+    section.page{display:none}
+    section.page.active{display:block}
+    /* responsive tweaks */
+    @media (max-width:640px){.hero{flex-direction:column-align}.card img{height:140px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap" style="display:flex;align-items:center">
+      <div class="brand">
+        <div class="logo">TD</div>
+        <div>
+          <div style="font-weight:800">Travel Guide</div>
+          <div style="font-size:12px;color:var(--muted)">Top spots • Quick facts • Photos</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#" data-page="home" class="active">Home</a>
+        <a href="#" data-page="destinations">Destinations</a>
+        <a href="#" data-page="about">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="intro">
+          <h1 style="margin:0 0 8px">Explore a few top travel spots</h1>
+          <p style="margin:0;color:var(--muted)">A small static guide showcasing beautiful destinations, quick facts and photo cards. Built as a single-file static site — edit and drop on any web host.</p>
+          <div style="margin-top:14px">
+            <button class="btn primary" onclick="switchTo('destinations')">Browse destinations</button>
+            <button class="btn" onclick="downloadSite()">Download HTML</button>
+          </div>
+        </div>
+        <div style="max-width:360px">
+          <div class="card">
+            <img src="https://www.skillshare.com/blog/wp-content/uploads/2019/04/greg-rakozy-38802-unsplash-min.jpg" alt="travel">
+            <h3>Visual inspiration</h3>
+            <p>Hand-picked shots to give a feel for each place. Click cards to read short blurbs and open galleries.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="destinations" class="page">
+      <h2 style="margin:6px 0">Destinations</h2>
+      <div class="grid">
+        <article class="card" data-dest="santorini">
+          <img src="https://lp-cms-production.imgix.net/2024-06/iStock-166471469.jpg?auto=format,compress&q=72&fit=crop" alt="Santorini">
+          <h3>Santorini, Greece</h3>
+          <p>Famous for sunsets, whitewashed villages on the caldera and volcanic beaches.</p>
+          <div class="controls">
+            <button class="btn" onclick="openDetails('santorini')">Read</button>
+            <button class="btn" onclick="openGallery('https://source.unsplash.com/featured/?santorini,sea')">Photos</button>
+          </div>
+        </article>
+
+        <article class="card" data-dest="kyoto">
+          <img src="https://lp-cms-production.imgix.net/2023-02/shutterstock_1017748444.jpg?auto=format,compress&q=72&w=1095&fit=crop&crop=faces,edges" alt="Kyoto">
+          <h3>Kyoto, Japan</h3>
+          <p>Historic temples, bamboo groves and traditional tea houses—Japan's cultural heart.</p>
+          <div class="controls">
+            <button class="btn" onclick="openDetails('kyoto')">Read</button>
+            <button class="btn" onclick="openGallery('https://source.unsplash.com/featured/?kyoto,temple')">Photos</button>
+          </div>
+        </article>
+
+        <article class="card" data-dest="nyc">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/47/New_york_times_square-terabass.jpg" alt="New York">
+          <h3>New York City, USA</h3>
+          <p>Iconic skyline, museums and diverse neighbourhoods — always something happening.</p>
+          <div class="controls">
+            <button class="btn" onclick="openDetails('nyc')">Read</button>
+            <button class="btn" onclick="openGallery('https://source.unsplash.com/featured/?newyork,city')">Photos</button>
+          </div>
+        </article>
+
+        <article class="card" data-dest="capetown">
+          <img src="https://i0.wp.com/amsterdamnews.com/wp-content/uploads/2017/11/Aerial_View_of_Sea_Point_Cape_Town_South_Africa.jpg?fit=1200%2C800&ssl=1" alt="Cape Town">
+          <h3>Cape Town, South Africa</h3>
+          <p>Table Mountain, coastal drives and vibrant food scenes.</p>
+          <div class="controls">
+            <button class="btn" onclick="openDetails('capetown')">Read</button>
+            <button class="btn" onclick="openGallery('https://source.unsplash.com/featured/?capetown,table%20mountain')">Photos</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="about" class="page">
+      <h2>About this guide</h2>
+      <p style="color:var(--muted)">A simple static demo built with just HTML, CSS and a touch of JavaScript for routing and interactions. Use it as a starter and add more destinations, maps, or deep content.</p>
+      <h3 style="margin-top:18px">How to edit</h3>
+      <ol style="color:var(--muted)">
+        <li>Open this file in a text editor.</li>
+        <li>Replace images (search terms used via source.unsplash.com) and update text.</li>
+        <li>Host on Netlify / GitHub Pages / any static host.</li>
+      </ol>
+    </section>
+
+    <!-- details modal (simple) -->
+    <div id="modal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.6);align-items:center;justify-content:center;padding:20px;z-index:60">
+      <div style="max-width:760px;width:100%;background:white;border-radius:12px;padding:18px;box-shadow:0 20px 60px rgba(2,6,23,0.4);position:relative">
+        <button onclick="closeModal()" style="position:absolute;right:12px;top:12px;border:none;background:none;font-weight:700;cursor:pointer">✕</button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+  </main>
+  <footer>
+    Made with ♥ — small static travel guide
+  </footer>
+
+  <script>
+    // simple SPA switch
+    const links = document.querySelectorAll('nav a')
+    links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault(); switchTo(a.dataset.page)}))
+    function switchTo(page){
+      document.querySelectorAll('section.page').forEach(s=>s.classList.remove('active'))
+      document.getElementById(page).classList.add('active')
+      links.forEach(a=>a.classList.toggle('active', a.dataset.page===page))
+      window.scrollTo({top:0,behavior:'smooth'})
+    }
+
+    // details content (short blurbs) -- editable
+    const details = {
+      santorini:`<h2>Santorini, Greece</h2><p style="color:var(--muted)">Santorini is famed for dramatic caldera cliffs, whitewashed villages (Oia & Fira), and volcanic beaches — ideal for sunsets, hikes and wine tasting.</p><p style="color:var(--muted)"><strong>Top picks:</strong> Hike Fira→Oia, watch sunset in Oia, visit Red Beach.</p>`,
+      kyoto:`<h2>Kyoto, Japan</h2><p style="color:var(--muted)">Kyoto offers centuries-old temples (Kinkaku-ji), Fushimi Inari's torii gates, bamboo groves and traditional tea houses. Best for culture, temples and seasonal blooms.</p><p style="color:var(--muted)"><strong>Top picks:</strong> Arashiyama Bamboo Grove, Fushimi Inari, Kiyomizu-dera.</p>`,
+      nyc:`<h2>New York City, USA</h2><p style="color:var(--muted)">An energetic metropolis known for its skyline, museums, Broadway and diverse neighborhoods. Great for first-time city explorers and repeat visitors alike.</p><p style="color:var(--muted)"><strong>Top picks:</strong> Statue of Liberty, Central Park, Empire State Building.</p>`,
+      capetown:`<h2>Cape Town, South Africa</h2><p style="color:var(--muted)">Cape Town combines Table Mountain vistas, scenic coastal drives and a lively food scene — a mix of nature and city experiences.</p><p style="color:var(--muted)"><strong>Top picks:</strong> Table Mountain cableway, Cape Point, V&A Waterfront.</p>`
+    }
+
+    function openDetails(key){
+      document.getElementById('modal-content').innerHTML = details[key] || '<p>No details yet.</p>'
+      document.getElementById('modal').style.display = 'flex'
+    }
+    function closeModal(){document.getElementById('modal').style.display='none'}
+
+    function openGallery(url){
+      // open a new tab to the unsplash query image (simple)
+      window.open(url,'_blank')
+    }
+
+    function downloadSite(){
+      const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'})
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a'); a.href=url; a.download='travel-guide.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url)
+    }
+  </script>
+</body>
+</html>
